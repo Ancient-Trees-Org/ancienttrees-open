@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Opening the app</title>
-<meta http-equiv="refresh" content="0; url=https://apps.apple.com/app/id6806177833">
+<noscript><meta http-equiv="refresh" content="0; url=https://apps.apple.com/app/id6806177833"></noscript>
 <style>
   body { margin: 0; font: 17px/1.5 -apple-system, system-ui, sans-serif; color: #26301f; background: #fff; }
   main { max-width: 32rem; margin: 0 auto; padding: 48px 16px; }
@@ -17,13 +17,17 @@
 <main>
   <h1>Opening the app</h1>
   <p>If nothing happens, the app is not on this device yet.</p>
-  <p><a class="go" href="https://apps.apple.com/app/id6806177833">Get Ancient Trees</a></p>
+  <p><a class="go" href="https://ancienttrees.app/get">Get Ancient Trees</a></p>
   <p>Already have it? Open the app and carry on there.</p>
 </main>
 <script>
-  // The app did not take this link (not installed, or not an iPhone), so the
-  // App Store is the honest next step. The same page as ancienttrees.app/open.
-  setTimeout(function () { location.replace("https://apps.apple.com/app/id6806177833"); }, 50);
+  // The app did not take this link (not installed), so the phone's own store
+  // is the honest next step: Google Play on Android (live 2026-12-11), the
+  // App Store otherwise. The same page as ancienttrees.app/open.
+  var dest = /Android/.test(navigator.userAgent || "")
+    ? "https://play.google.com/store/apps/details?id=app.ancienttrees.map"
+    : "https://apps.apple.com/app/id6806177833";
+  setTimeout(function () { location.replace(dest); }, 50);
 </script>
 </body>
 </html>
